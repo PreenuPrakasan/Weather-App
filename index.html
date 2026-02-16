@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <main class="wrap">
+    <section class="app">
+
+      <!-- LEFT PANEL -->
+      <div class="left">
+        <div class="leftTop">
+          <h2 class="brand">WEATHER</h2>
+        </div>
+
+        <div class="hero">
+          <!-- You can replace this image later -->
+            <img id="weatherImage" class="heroImg" src="" alt="weather" />
+
+        </div>
+
+        <div class="mainInfo" id="cityDetail">
+
+
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right">
+        <div class="searchRow">
+          <input class="searchInput" type="text" placeholder="Search city…" id="result" />
+          <button class="btn" type="button" onclick="weather()">Search</button>
+          <button class="btn ghost" title="Refresh" onclick="refresh()">⟳</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="sectionTitle">Weather Details</h3>
+
+        <div class="detailList" id ="weatherDetail">
+         
+
+        </div>
+
+        <div class="tip">
+          Tip: You can fill these values using your API response.
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+<script>
+
+  const weather = async () => {
+    console.log(result.value);
+    data = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${result.value}&appid=5fe36b192ffd1c36dffb6752bc1722b2`)
+    data.json().then((response) => {
+      console.log(response);
+
+      temperature = Math.floor(response.main.temp - 273)
+      console.log(temperature);
+
+      description = response.weather[0].description
+      console.log(description);
+
+      feelslike = Math.floor(response.main.feels_like - 273)
+      console.log(feelslike);
+
+      city = response.name
+      console.log(city);
+
+      country = response.sys.country
+      console.log(country);
+
+      humidity = response.main.humidity
+      console.log(humidity);
+
+      wind = response.wind.speed
+      console.log(wind);
+
+      pressure = response.main.pressure
+      console.log(pressure);
+
+      const obj = new Date()
+      console.log(obj);
+
+      const weatherImage = document.getElementById("weatherImage");
+
+      const condition = description.toLowerCase();
+
+      if (condition.includes("snow")) {
+        weatherImage.src = "https://i.gifer.com/Dv9E.gif";
+      }
+      else if (condition.includes("rain") || condition.includes("drizzle")) {
+        weatherImage.src = "https://media.tenor.com/ZAw_hz_GBBsAAAAd/rain.gif";
+      }
+      else if (condition.includes("clear")) {
+        weatherImage.src = "https://www.icegif.com/wp-content/uploads/2022/08/icegif-963.gif";
+      }
+      else if (condition.includes("cloud")) {
+        weatherImage.src = "https://media.giphy.com/media/Pp9W9tuVF5NwQ/giphy.gif";
+      }
+      else if (condition.includes("mist") || condition.includes("fog")) {
+        weatherImage.src = "https://c.tenor.com/5ImWLS5QAJgAAAAC/foggy-fog.gif";
+      }
+      else {
+        // default image
+        weatherImage.src = "https://media.giphy.com/media/3oriNWslJ6lqL5CTZu/giphy.gif";
+      }
+
+      cityDetail.innerHTML = `
+      <div class="tempLine">
+            <div class="temp">${temperature}<span class="deg">°C</span></div>
+            <div class="desc">${description}</div>
+          </div>
+
+          <div class="sub">Feels like <b>${feelslike}°C</b></div>
+
+          <div class="city">${city}</div>
+          <div class="timeTag">${obj}</div>
+      `
+
+      weatherDetail.innerHTML = `
+                <div class="detail">
+            <p class="k">Country</p>
+            <p class="v">${country}</p>
+          </div>
+
+          <div class="detail">
+            <p class="k">Humidity</p>
+            <p class="v">${humidity}</p>
+          </div>
+
+          <div class="detail">
+            <p class="k">Wind</p>
+            <p class="v">${wind} Kmph</p>
+          </div>
+
+          <div class="detail">
+            <p class="k">Pressure</p>
+            <p class="v">${pressure}</p>
+          </div>
+      `
+
+    })
+
+  }
+
+  const refresh = async () => {
+    cityDetail.innerHTML = ""
+    weatherDetail.innerHTML = ""
+    result.value = ""
+    document.getElementById("weatherImage").src = "";
+
+  }
+
+
+
+
+</script>
+
+</html>
